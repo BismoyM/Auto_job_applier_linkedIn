@@ -1,0 +1,12 @@
+# Optional dependencies for the integration layer.
+# The integrations are written to need NOTHING extra by default:
+#   * supabase_store.py talks to Supabase over stdlib urllib (no package needed)
+#   * playwright_runner.py shells out to the bundled playwright-cli (Node.js)
+#
+# Install these only if you want the richer/native paths:
+
+# Native Supabase Python SDK (nicer than raw REST; optional).
+# supabase>=2.4
+
+# If you prefer driving Playwright from Python directly instead of the CLI:
+# playwright>=1.44

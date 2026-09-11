@@ -46,6 +46,14 @@ from modules.helpers import *
 from modules.clickers_and_finders import *
 from modules.validator import validate_config
 
+# Cloud-synced application history (Supabase). Additive & non-breaking: it is a
+# silent no-op unless SUPABASE_URL + SUPABASE_KEY are configured. Never lets a
+# cloud-write error abort a real application.
+try:
+    from modules.integrations import supabase_store
+except Exception:
+    supabase_store = None
+
 if use_AI:
     from modules.ai.connections import create_ai_client, extract_skills, answer_question, close_ai_client
 
@@ -779,6 +787,8 @@ def failed_job(job_id: str, job_link: str, resume: str, date_listed, error: str,
             }
             writer.writerow({key: truncate_for_csv(value) for key, value in record.items()})
             file.close()
+        if supabase_store:
+            supabase_store.mirror_failed(record)
     except Exception as e:
         print_lg("Failed to update failed jobs list!", e)
         pyautogui.alert("Failed to update the excel of failed jobs!\nProbably because of 1 of the following reasons:\n1. The file is currently open or in use by another program\n2. Permission denied to write to the file\n3. Failed to find the file", "Failed Logging")
@@ -821,6 +831,8 @@ def submitted_jobs(job_id: str, title: str, company: str, work_location: str, wo
             }
             writer.writerow({key: truncate_for_csv(value) for key, value in record.items()})
         csv_file.close()
+        if supabase_store:
+            supabase_store.mirror_applied(record)
     except Exception as e:
         print_lg("Failed to update submitted jobs list!", e)
         pyautogui.alert("Failed to update the excel of applied jobs!\nProbably because of 1 of the following reasons:\n1. The file is currently open or in use by another program\n2. Permission denied to write to the file\n3. Failed to find the file", "Failed Logging")

@@ -18,3 +18,7 @@ apikeys.py
 user_config.json
 .bot_run.log
 .bot_run.pid
+
+# Integration runtime artifacts (not source)
+.playwright-cli/
+strix_runs/

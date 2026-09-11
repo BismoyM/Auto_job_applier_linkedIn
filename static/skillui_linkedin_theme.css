@@ -1,0 +1,93 @@
+/*
+ * skillui_linkedin_theme.css
+ * ---------------------------------------------------------------------------
+ * A LinkedIn-native theme for the Auto Job Applier control panel.
+ *
+ * Tokens were reverse-engineered by skillui from LinkedIn's own "Artdeco"
+ * design system:
+ *
+ *     skillui --url https://www.linkedin.com --name linkedin
+ *
+ * The full extracted skill lives in
+ * `modules/integrations/skillui/linkedin-design/` (DESIGN.md, tokens, fonts,
+ * homepage screenshot).  This file maps the most important Artdeco tokens onto
+ * the control panel's existing CSS custom properties, so the dashboard adopts
+ * LinkedIn's look with zero markup changes.
+ *
+ * It is loaded AFTER the template's inline <style>, so these values win by
+ * normal cascade order.
+ */
+
+:root {
+    /* Surfaces — LinkedIn's warm page grey + white cards */
+    --bg:         #f4f2ee;   /* LinkedIn page background            */
+    --card:       #ffffff;
+    --line:       #e0dfdc;   /* rgba(0,0,0,.15) hairline dividers   */
+
+    /* Text — Artdeco near-black + neutral secondary */
+    --ink:        #1b1f23;   /* rgba(0,0,0,.9)                      */
+    --muted:      #5c6f7c;   /* --color-container-neutral           */
+
+    /* Brand — Artdeco primary button blue + its hover/active */
+    --brand:      #0a66c2;   /* --color-button-container-primary    */
+    --brand-dark: #004182;   /* --color-button-container-primary-hover */
+
+    /* Status — LinkedIn green / caution / alert */
+    --ok:         #057642;   /* --color-container-checked           */
+    --warn:       #b74700;   /* --color-container-caution           */
+    --danger:     #cf0007;   /* --color-container-alert             */
+
+    --shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.12);
+}
+
+/* LinkedIn's signature fully-rounded ("pill") primary controls. */
+button,
+.btn,
+input[type="submit"],
+input[type="button"] {
+    border-radius: 999px !important;
+    font-weight: 600;
+    letter-spacing: .1px;
+}
+
+/* Primary action buttons get the solid Artdeco blue with a firm hover. */
+button.primary,
+.btn.primary,
+button[type="submit"],
+input[type="submit"] {
+    background: var(--brand) !important;
+    border-color: var(--brand) !important;
+    color: #fff !important;
+}
+button.primary:hover,
+.btn.primary:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+    background: var(--brand-dark) !important;
+    border-color: var(--brand-dark) !important;
+    box-shadow: inset 0 0 0 1px var(--brand-dark);
+}
+
+/* Links and focus rings follow the brand blue. */
+a { color: var(--brand); }
+a:hover { color: var(--brand-dark); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Tabs / active nav pick up the Artdeco blue underline treatment. */
+.tab.active,
+[role="tab"][aria-selected="true"] {
+    color: var(--brand) !important;
+    border-bottom-color: var(--brand) !important;
+}
+
+/* Respect users who prefer dark mode, using LinkedIn's dark Artdeco surfaces. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg:    #1b1f23;   /* LinkedIn dark page background */
+        --card:  #2b2f33;
+        --line:  #3c4043;   /* --color-container-neutral-hover */
+        --ink:   #f5f6f7;
+        --muted: #9aa8b3;
+        --shadow: 0 0 0 1px rgba(255,255,255,.06), 0 2px 6px rgba(0,0,0,.6);
+    }
+}
